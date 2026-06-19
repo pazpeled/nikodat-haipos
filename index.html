@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>נקודת האיפוס — ריטריט זוגות פרטי בצפון ישראל</title>
+  <meta name="description" content="ריטריט זוגות פרטי בצפון ישראל. 48 שעות שמחזירות אתכם לסיבה שבחרתם אחד את השני.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --bg:            #F7F3EC;
+      --bg-alt:        #EFF2EC;
+      --bg-dark:       #1E2D1F;
+      --text:          #1A1A18;
+      --text-sec:      #5C5C56;
+      --text-muted:    #8C8C80;
+      --accent:        #2C4A2E;
+      --accent-light:  #7D9B75;
+      --accent-pale:   #D4E8D0;
+      --cta:           #2C4A2E;
+      --cta-hover:     #1A3020;
+      --cta-text:      #F7F3EC;
+      --card:          #FFFFFF;
+      --card-shadow:   0 2px 20px rgba(44,74,46,0.08);
+      --divider:       #D8CEB8;
+      --border:        rgba(44,74,46,0.18);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { direction: rtl; font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Heebo', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== TYPE ===== */
+    h1, h2, h3, h4 { font-family: 'Frank Ruhl Libre', serif; line-height: 1.15; color: var(--text); }
+    h1 { font-size: clamp(3.5rem, 14vw, 7.5rem); font-weight: 900; }
+    h2 { font-size: clamp(2rem, 5.5vw, 3.5rem); font-weight: 900; }
+    h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 700; }
+    p  { font-size: clamp(1.05rem, 2vw, 1.15rem); }
+
+    /* ===== LAYOUT ===== */
+    .container        { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    .container-narrow { max-width: 740px;  margin: 0 auto; padding: 0 20px; }
+    .section-pad { padding: 80px 0; }
+    @media (min-width: 768px) { .section-pad { padding: 120px 0; } }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.d1 { transition-delay: 0.1s; }
+    .fade-up.d2 { transition-delay: 0.2s; }
+    .fade-up.d3 { transition-delay: 0.3s; }
+
+    /* ===== CTA BUTTON ===== */
+    .cta-btn {
+      display: inline-block;
+      background: var(--cta);
+      color: var(--cta-text);
+      font-family: 'Heebo', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      padding: 17px 38px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 4px 20px rgba(44,74,46,0.28);
+      text-align: center;
+    }
+    .cta-btn:hover  { background: var(--cta-hover); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(44,74,46,0.38); }
+    .cta-btn:active { transform: translateY(0); }
+    .cta-btn.light  { background: var(--cta-text); color: var(--accent); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .cta-btn.light:hover { background: #EFF2EC; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 14px 20px;
+      background: rgba(247,243,236,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--divider);
+      transition: box-shadow 0.3s;
+    }
+    .nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+    .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+    .nav-cta  { font-size: 0.9rem; padding: 10px 20px; border-radius: 8px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 20px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('hero.png');
+      background-size: cover;
+      background-position: center 40%;
+      background-repeat: no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20,35,22,0.72) 0%, transparent 60%);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      text-align: center; max-width: 820px;
+      animation: heroIn 0.9s ease forwards;
+    }
+    @keyframes heroIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+    .hero-tagline {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: rgba(216,206,184,0.78);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .hero-welcome {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--accent-light);
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+    .hero h1 { color: #F7F3EC; margin-bottom: 22px; }
+    .hero-sub { font-size: clamp(1rem, 2.5vw, 1.18rem); color: #D8CEB8; line-height: 1.85; margin-bottom: 40px; }
+    .hero-hint { color: rgba(216,206,184,0.45); font-size: 0.85rem; margin-top: 18px; }
+    .hero-photo-label {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      font-size: 0.7rem; color: rgba(255,255,255,0.25); font-style: italic; z-index: 2;
+    }
+
+    /* ===== PILLARS ===== */
+    .pillars { background: var(--accent); padding: 36px 20px; }
+    .pillars-grid {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr);
+    }
+    @media (max-width:580px) { .pillars-grid { grid-template-columns:1fr; } }
+    .pillar-item {
+      text-align: center; padding: 22px 18px;
+      color: var(--cta-text);
+      border-inline-start: 1px solid rgba(255,255,255,0.14);
+    }
+    .pillar-item:last-child { border-inline-start:none; }
+    @media (max-width:580px) {
+      .pillar-item { border-inline-start:none; border-top:1px solid rgba(255,255,255,0.14); }
+      .pillar-item:first-child { border-top:none; }
+    }
+    .pillar-icon  { font-size: 1.7rem; margin-bottom: 8px; }
+    .pillar-label { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .pillar-desc  { font-size: 0.85rem; color: rgba(247,243,236,0.72); line-height: 1.5; }
+
+    /* ===== PROBLEM ===== */
+    .problem { background: var(--bg-alt); }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent-light); text-transform: uppercase; text-align: center; margin-bottom: 14px; }
+    .problem-intro { color: var(--text); font-size: clamp(1.05rem, 2.5vw, 1.18rem); line-height: 1.9; margin-bottom: 48px; text-align: center; }
+    .stats-grid { display: grid; gap: 14px; margin-bottom: 0; }
+    .stat-item {
+      background: var(--card); border-radius: 12px; padding: 18px 22px;
+      display: flex; align-items: flex-start; gap: 14px;
+      box-shadow: var(--card-shadow);
+    }
+    .stat-emoji { font-size: 1.25rem; flex-shrink: 0; margin-top: 2px; }
+    .stat-text   { color: var(--text); line-height: 1.6; font-size: 1rem; }
+    .stat-text strong { color: var(--accent); }
+
+    /* ===== PAIN ===== */
+    .pain { background: var(--bg); }
+    .pain h2 { text-align: center; margin-bottom: 18px; }
+    .pain-explanation {
+      text-align: center; color: var(--text-sec);
+      margin-bottom: 48px; line-height: 1.9; font-size: clamp(1rem,2vw,1.08rem);
+    }
+    .bad-options { display: grid; gap: 16px; margin-bottom: 40px; }
+    @media (min-width:768px) { .bad-options { grid-template-columns: repeat(3,1fr); } }
+    .bad-card {
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 24px; background: var(--card);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .bad-card:hover { border-color: var(--accent-light); box-shadow: var(--card-shadow); }
+    .bad-title  { font-family: 'Frank Ruhl Libre', serif; font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .bad-result { font-size: 0.95rem; color: var(--text-sec); }
+    .bad-result::before { content:"= "; color: var(--accent); font-weight: 700; }
+    .highlight-quote {
+      background: var(--accent); border-radius: 16px;
+      padding: 32px 36px; text-align: center;
+    }
+    .highlight-quote p {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(1.2rem,3vw,1.6rem); font-weight: 700;
+      color: var(--cta-text); line-height: 1.5;
+    }
+
+    /* ===== MID CTA ===== */
+    .mid-cta { background: var(--bg-alt); padding: 60px 20px; text-align: center; }
+    .mid-cta h3 { color: var(--accent); margin-bottom: 24px; font-size: clamp(1.1rem,3vw,1.4rem); }
+
+    /* ===== TURNING POINT ===== */
+    .turning { background: var(--bg); text-align: center; }
+    .turning h2 { color: var(--accent); margin-bottom: 20px; }
+    .turning p  { color: var(--text-sec); line-height: 1.9; margin-bottom: 20px; }
+    .turning-coda {
+      font-family: 'Frank Ruhl Libre', serif;
+      font-size: clamp(1.1rem,3vw,1.4rem); font-weight: 700;
+      color: var(--text);
+      border-top: 2px solid var(--divider); padding-top: 24px;
+      line-height: 1.6;
+    }
+
+    /* ===== AUTHORITY ===== */
+    .authority { background: var(--bg-alt); }
+    .authority h2 { text-align: center; color: var(--accent); margin-bottom: 48px; }
+    .auth-card {
+      background: var(--card); border-radius: 16px; padding: 38px;
+      box-shadow: var(--card-shadow); border: 1px solid var(--divider);
+      max-width: 580px; margin: 0 auto 40px;
+    }
+    .auth-name  { font-family:'Frank Ruhl Libre',serif; font-size:1.45rem; font-weight:700; color:var(--accent); margin-bottom:4px; }
+    .auth-title { color:var(--text-muted); font-size:0.9rem; margin-bottom:20px; }
+    .auth-creds { list-style:none; margin-bottom:18px; }
+    .auth-creds li { padding:9px 0; color:var(--text); border-bottom:1px solid var(--divider); font-size:0.95rem; }
+    .auth-creds li::before { content:"✦ "; color:var(--accent); }
+    .auth-role  { font-style:italic; color:var(--text-sec); font-size:0.9rem; }
+    .mission-block { max-width:540px; margin:0 auto; text-align:center; }
+    .leaf-div { text-align:center; color:var(--accent-light); font-size:1.3rem; letter-spacing:0.6rem; padding:20px 0; }
+    .mission-block p { color:var(--text); line-height:2.2; font-size:1.05rem; }
+
+    /* ===== SOLUTION / TIMELINE ===== */
+    .solution { background: var(--bg); }
+    .solution-reveal { text-align:center; margin-bottom:60px; }
+    .reveal-label { font-size:0.78rem; font-weight:700; letter-spacing:0.12em; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px; }
+    .solution-name  { font-family:'Frank Ruhl Libre',serif; font-size:clamp(2rem,6vw,3.5rem); font-weight:900; color:var(--accent); margin-bottom:14px; }
+    .solution-promise { color:var(--text-sec); font-size:clamp(1rem,2.5vw,1.12rem); }
+
+    .timeline { position:relative; max-width:680px; margin:0 auto; }
+    .timeline::before {
+      content:''; position:absolute; right:27px; top:0; bottom:0; width:2px;
+      background:linear-gradient(to bottom, var(--accent), var(--accent-light), var(--divider));
+    }
+    @media (max-width:480px) { .timeline::before { right:19px; } }
+    .tl-item { display:flex; gap:26px; margin-bottom:36px; position:relative; }
+    .tl-dot {
+      flex-shrink:0; width:56px; height:56px;
+      background:var(--accent); border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.4rem; color:#fff; position:relative; z-index:1;
+      box-shadow:0 0 0 6px var(--bg), 0 4px 14px rgba(44,74,46,0.22);
+    }
+    @media (max-width:480px) { .tl-dot { width:40px; height:40px; font-size:1rem; } }
+    .tl-body {
+      flex:1; background:var(--card); border-radius:16px; padding:26px;
+      box-shadow:var(--card-shadow); border:1px solid var(--divider);
+    }
+    .tl-badge   { font-size:0.78rem; font-weight:700; color:var(--accent-light); letter-spacing:0.03em; text-transform:uppercase; margin-bottom:8px; }
+    .tl-title   { font-family:'Frank Ruhl Libre',serif; font-size:1.25rem; font-weight:700; color:var(--text); margin-bottom:8px; }
+    .tl-goal    { color:var(--text-sec); font-size:0.95rem; margin-bottom:8px; }
+    .tl-includes{ color:var(--text); font-size:0.95rem; line-height:1.75; white-space:pre-line; }
+
+    /* ===== YOGA IMAGE ===== */
+    .yoga-section {
+      background: var(--bg-dark);
+      position: relative;
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+    }
+    .yoga-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      opacity: 0.7;
+    }
+    .yoga-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(26,45,31,0.85) 35%, rgba(26,45,31,0.3) 100%);
+    }
+    .yoga-content {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin-right: auto;
+      padding: 60px 20px 60px 40px;
+      color: var(--cta-text);
+    }
+    @media (max-width: 768px) {
+      .yoga-content {
+        margin: 0 auto;
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .yoga-overlay {
+        background: rgba(26,45,31,0.7);
+      }
+    }
+    .yoga-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .yoga-content h2 {
+      color: var(--cta-text);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+    .yoga-content p {
+      color: rgba(247,243,236,0.8);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* ===== INCLUSIONS ===== */
+    .inclusions { background:var(--bg-alt); }
+    .inclusions h2  { text-align:center; color:var(--text); margin-bottom:10px; }
+    .incl-sub       { text-align:center; color:var(--text-sec); margin-bottom:48px; }
+    .incl-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:14px; max-width:800px; margin:0 auto 48px;
+    }
+    @media (max-width:480px) { .incl-grid { grid-template-columns:1fr; } }
+    .incl-card {
+      background:var(--card); border-radius:12px; padding:18px 20px;
+      display:flex; gap:14px; align-items:flex-start;
+      box-shadow:var(--card-shadow); border:1px solid var(--divider);
+      transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .incl-card:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(44,74,46,0.12); }
+    .incl-card.wide  { grid-column:span 2; }
+    @media (max-width:480px) { .incl-card.wide { grid-column:span 1; } }
+    .incl-emoji { font-size:1.5rem; flex-shrink:0; }
+    .incl-text h4 { font-family:'Heebo',sans-serif; font-size:0.92rem; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .incl-text p  { font-size:0.82rem; color:var(--text-sec); line-height:1.5; }
+
+    .pricing-box {
+      background:var(--accent); border-radius:18px; padding:38px;
+      text-align:center; max-width:540px; margin:0 auto; color:var(--cta-text);
+    }
+    .pricing-anchor { font-size:0.88rem; color:rgba(247,243,236,0.65); font-style:italic; margin-bottom:18px; }
+    .pricing-main   { font-family:'Frank Ruhl Libre',serif; font-size:clamp(1.6rem,5vw,2.4rem); font-weight:900; margin-bottom:8px; }
+    .pricing-note   { font-size:0.88rem; color:rgba(247,243,236,0.65); margin-bottom:28px; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials { background:var(--bg); }
+    .testimonials h2 { text-align:center; color:var(--text); margin-bottom:10px; }
+    .testi-sub { text-align:center; color:var(--text-muted); font-style:italic; margin-bottom:48px; }
+    .testi-grid { display:grid; gap:22px; max-width:820px; margin:0 auto; }
+    @media (min-width:768px) { .testi-grid { grid-template-columns:repeat(3,1fr); } }
+    .testi-card {
+      background:var(--card); border-radius:16px; padding:26px;
+      border:1px solid var(--divider); box-shadow:var(--card-shadow);
+      position:relative;
+    }
+    .testi-card::before {
+      content:'"'; position:absolute; top:10px; right:18px;
+      font-family:'Frank Ruhl Libre',serif; font-size:5rem;
+      color:var(--accent-pale); line-height:1; pointer-events:none;
+    }
+    .testi-name { font-family:'Heebo',sans-serif; font-weight:700; color:var(--accent); margin-bottom:2px; font-size:0.95rem; }
+    .testi-city { font-size:0.82rem; color:var(--text-muted); margin-bottom:14px; }
+    .testi-hook { font-family:'Frank Ruhl Libre',serif; font-size:0.98rem; font-weight:600; color:var(--text); margin-bottom:10px; line-height:1.5; }
+    .testi-story{ font-size:0.88rem; color:var(--text-sec); line-height:1.7; margin-bottom:14px; }
+    .testi-result { font-size:0.88rem; color:var(--accent); font-weight:600; }
+
+    /* ===== URGENCY ===== */
+    .urgency { background:var(--accent); padding:80px 20px; text-align:center; }
+    .urgency-main {
+      font-family:'Frank Ruhl Libre',serif;
+      font-size:clamp(1.3rem,4vw,2rem); font-weight:700;
+      color:var(--cta-text); max-width:640px; margin:0 auto 22px;
+      line-height:1.6;
+    }
+    .urgency-second { color:rgba(247,243,236,0.72); font-size:clamp(0.95rem,2.5vw,1.1rem); font-style:italic; }
+
+    /* ===== WHY STORY ===== */
+    .why { background:var(--bg-alt); }
+    .why h2 { text-align:center; color:var(--accent); margin-bottom:28px; }
+    .why-text {
+      text-align:center; color:var(--text-sec); white-space:pre-line;
+      margin-bottom:40px; font-size:clamp(1rem,2vw,1.08rem); line-height:1.9;
+    }
+    .why-industry-h { font-family:'Frank Ruhl Libre',serif; font-size:clamp(1.1rem,3vw,1.4rem); font-weight:700; color:var(--text); text-align:center; margin-bottom:22px; }
+    .why-list { list-style:none; max-width:500px; margin:0 auto 30px; }
+    .why-list li { padding:11px 0; color:var(--text); border-bottom:1px solid var(--divider); font-size:1rem; }
+    .why-list li:last-child { border-bottom:none; }
+    .why-oppty { text-align:center; font-family:'Frank Ruhl Libre',serif; font-size:clamp(1.05rem,2.5vw,1.25rem); font-weight:600; color:var(--accent); }
+
+    /* ===== CTA FORM ===== */
+    .form-section { background:var(--bg-dark); padding:80px 20px; }
+    .form-section h2 { color:var(--cta-text); text-align:center; margin-bottom:10px; }
+    .form-intro { text-align:center; color:rgba(247,243,236,0.7); margin-bottom:38px; font-size:1rem; line-height:1.7; }
+    .form-card {
+      background:rgba(247,243,236,0.06); border:1px solid rgba(247,243,236,0.14);
+      border-radius:20px; padding:36px; max-width:480px; margin:0 auto;
+      backdrop-filter:blur(4px);
+    }
+    .form-group { margin-bottom:14px; }
+    .form-group input {
+      width:100%; background:rgba(247,243,236,0.07); border:1px solid rgba(247,243,236,0.18);
+      border-radius:10px; padding:13px 15px; color:var(--cta-text);
+      font-family:'Heebo',sans-serif; font-size:1rem; text-align:right; direction:rtl;
+      transition:border-color 0.2s;
+    }
+    .form-group input[type="tel"] { direction:ltr; text-align:right; }
+    .form-group input::placeholder { color:rgba(247,243,236,0.38); }
+    .form-group input:focus { outline:none; border-color:var(--accent-light); }
+    .form-submit {
+      width:100%; background:var(--cta-text); color:var(--accent);
+      font-family:'Heebo',sans-serif; font-weight:800; font-size:1.1rem;
+      padding:15px; border-radius:10px; border:none; cursor:pointer; margin-top:6px;
+      transition:all 0.2s;
+    }
+    .form-submit:hover { background:#EFF2EC; transform:translateY(-1px); box-shadow:0 6px 18px rgba(0,0,0,0.18); }
+    .form-scarcity { font-size:0.78rem; color:rgba(247,243,236,0.4); text-align:center; margin-top:18px; line-height:1.6; }
+
+    /* ===== FOOTER ===== */
+    .footer { background:#0F1A10; color:rgba(247,243,236,0.38); text-align:center; padding:28px 20px; font-size:0.84rem; }
+    .footer strong { color:rgba(247,243,236,0.68); }
+
+    /* ===== STICKY MOBILE CTA ===== */
+    .sticky-mob {
+      display:none; position:fixed; bottom:0; right:0; left:0;
+      background:var(--accent); padding:12px 16px; z-index:99;
+      box-shadow:0 -4px 18px rgba(0,0,0,0.18);
+    }
+    @media (max-width:768px) { .sticky-mob { display:block; } body { padding-bottom:66px; } }
+    .sticky-mob .cta-btn { width:100%; padding:14px; border-radius:10px; font-size:1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav" id="main-nav">
+    <div class="nav-inner">
+      <span class="nav-logo">נקודת האיפוס</span>
+      <a href="#register" class="cta-btn nav-cta">שריינו לי סוף שבוע 🗓️</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">מה אם הדבר הכי טוב שאתם יכולים לעשות לזוגיות שלכם<br>לא עולה עד סוף השבוע הבא?</p>
+      <p class="hero-welcome">ברוכים הבאים לנקודת האיפוס.</p>
+      <h1>נקודת<br>האיפוס</h1>
+      <p class="hero-sub">
+        ריטריט זוגות פרטי בצפון ישראל —<br>
+        48 שעות שמחזירות אתכם לסיבה שבחרתם אחד את השני.<br>
+        <strong style="color:#F7F3EC;">בלי ילדים. בלי עבודה. בלי שגרה.</strong>
+      </p>
+      <a href="#register" class="cta-btn">שריינו לי סוף שבוע 🗓️</a>
+      <p class="hero-hint">↓ גלול להמשך</p>
+    </div>
+  </section>
+
+  <!-- ═══ PILLARS ═══ -->
+  <div class="pillars">
+    <div class="pillars-grid">
+      <div class="pillar-item fade-up">
+        <div class="pillar-icon">🌿</div>
+        <p class="pillar-label">פרטיות מוחלטת</p>
+        <p class="pillar-desc">אין לובי, אין שכנים, אין מסעדה משותפת</p>
+      </div>
+      <div class="pillar-item fade-up d1">
+        <div class="pillar-icon">🏔️</div>
+        <p class="pillar-label">טבע צפוני אמיתי</p>
+        <p class="pillar-desc">לא פוסטר. חוויה שמכסה 360 מעלות</p>
+      </div>
+      <div class="pillar-item fade-up d2">
+        <div class="pillar-icon">⏳</div>
+        <p class="pillar-label">48 שעות שהן שלכם</p>
+        <p class="pillar-desc">בלי לוח זמנים שמישהו אחר קבע</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PROBLEM ═══ -->
+  <section class="problem section-pad">
+    <div class="container-narrow">
+      <p class="section-label">קצר ולעניין</p>
+      <h2 class="fade-up" style="text-align:center; color:var(--text); margin-bottom:28px;">
+        עד היום זוגות עסוקים עמדו בפני שתי אפשרויות.
+      </h2>
+      <p class="problem-intro fade-up">
+        לצאת לארוחת ערב <strong>"כי מגיע לנו"</strong> — ולחזור לבית עד 22:00 כי מחר יש פגישות.<br><br>
+        או לתכנן חופשה שנדחית פעם אחרי פעם, עד שהיא <strong>מתה בשקט בפינת הלוח השנה.</strong>
+      </p>
+      <div class="stats-grid">
+        <div class="stat-item fade-up">
+          <span class="stat-emoji">👈</span>
+          <p class="stat-text"><strong>77%</strong> מהזוגות מדווחים שהשגרה פגעה ברמת האינטימיות שלהם בשנה האחרונה</p>
+        </div>
+        <div class="stat-item fade-up d1">
+          <span class="stat-emoji">👈</span>
+          <p class="stat-text">הזוג הממוצע בישראל מבלה <strong>פחות מ-6 שעות איכותיות</strong> ביחד בשבוע — לא כולל טלוויזיה</p>
+        </div>
+        <div class="stat-item fade-up d2">
+          <span class="stat-emoji">👈</span>
+          <p class="stat-text"><strong>72%</strong> מהזוגות שיצאו לסוף שבוע משותף דיווחו על שיפור מיידי בתחושת הקרבה</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PAIN ═══ -->
+  <section class="pain section-pad">
+    <div class="container">
+      <h2 class="fade-up">השגרה לא הורגת זוגות בבת אחת.<br>היא עושה את זה לאט. בשקט.</h2>
+      <p class="pain-explanation fade-up">
+        זה לא שאתם לא אוהבים אחד את השני.<br>
+        זה שהיום הטיפוסי שלכם נראה ככה:<br>
+        <strong>בוקר ריצה. עבודה. ילדים. אוכל. כלים. נטפליקס. שינה.</strong><br><br>
+        ואנחנו בשלב שבו "מה שלומך" הפך לשאלה לוגיסטית — לא שאלה אמיתית.<br>
+        שבו "נצא שבת" הפך לפרויקט שתמיד נדחה.<br>
+        שבו אתם זוג — אבל לפעמים מרגישים כמו שני שותפים לניהול חיים.
+      </p>
+      <div class="bad-options">
+        <div class="bad-card fade-up">
+          <p class="bad-title">ארוחת ערב מהירה?</p>
+          <p class="bad-result">שעה וחצי שמרגישה כמו פגישה עסקית עם אוכל טוב יותר</p>
+        </div>
+        <div class="bad-card fade-up d1">
+          <p class="bad-title">ספא לשלוש שעות?</p>
+          <p class="bad-result">רגועים כשיוצאים, חוזרים לאותה שגרה בפנים — תוך 20 דקות</p>
+        </div>
+        <div class="bad-card fade-up d2">
+          <p class="bad-title">לתכנן חופשה לחו"ל?</p>
+          <p class="bad-result">לוגיסטיקה, מזוודות, עייפות — ועדיין בורחים מהתוצאה, לא מהסיבה</p>
+        </div>
+      </div>
+      <div class="highlight-quote fade-up">
+        <p>אתם לא עייפים אחד מהשני.<br>אתם עייפים מהשגרה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MID CTA ═══ -->
+  <div class="mid-cta">
+    <div class="container-narrow">
+      <h3 class="fade-up">הסוף שבוע הנכון שווה יותר מחודש של "נצא בקרוב"</h3>
+      <a href="#register" class="cta-btn fade-up d1" style="margin-top:4px;">שריינו לי סוף שבוע 🗓️</a>
+    </div>
+  </div>
+
+  <!-- ═══ TURNING POINT ═══ -->
+  <section class="turning section-pad">
+    <div class="container-narrow">
+      <h2 class="fade-up">הבנו שיש כאן פער אמיתי.</h2>
+      <p class="fade-up">לא חסרים מקומות לינה בצפון — יש כמה אלפים.<br>מה שחסר זה מרחב שמתוכנן מהסוף.<br>שבו כל פרט בנוי כדי שאתם תפסיקו להיות "אמא ואבא" לרגע — ותהיו שוב "אחד ושנייה".</p>
+      <p class="turning-coda fade-up">
+        אז בנינו את נקודת האיפוס.<br>
+        לא עוד צימר. ריטריט זוגות פרטי — מהרגע שמגיעים עד הרגע שעוזבים.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ AUTHORITY ═══ -->
+  <section class="authority section-pad">
+    <div class="container">
+      <h2 class="fade-up">מי מאחורי נקודת האיפוס</h2>
+      <div class="auth-card fade-up">
+        <p class="auth-name">[שם המארח/ים]</p>
+        <p class="auth-title">בוני ומפעילי נקודת האיפוס, צפון ישראל</p>
+        <ul class="auth-creds">
+          <li>גרים ובונים בצפון מזה [X] שנים</li>
+          <li>מלווים [X] זוגות בשנה שמגיעים מרוחקים ועוזבים שלמים</li>
+          <li>מקצוענים בלייצר מרחב שמנתק — לא רק מיטה עם נוף</li>
+        </ul>
+        <p class="auth-role">מאחורי כל יחידה, כל פרט, כל חוויה — ביד אחת</p>
+      </div>
+      <div class="mission-block fade-up">
+        <div class="leaf-div">✦ ✦ ✦</div>
+        <p>יצאנו ליצור מרחב שבו:
+✦ השקט הוא הרעש הראשי
+✦ אין כרטיסיית check-in שמחכה
+✦ יש רק שניכם, שמיים, ועצי צל</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SOLUTION / TIMELINE ═══ -->
+  <section class="solution section-pad">
+    <div class="container">
+      <div class="solution-reveal">
+        <p class="reveal-label fade-up">מגישים לכם את:</p>
+        <h2 class="solution-name fade-up">נקודת האיפוס</h2>
+        <p class="solution-promise fade-up">ריטריט זוגות פרטי בצפון ישראל — 48 שעות שאתם תחזרו אליהן שנים אחר כך.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item fade-up">
+          <div class="tl-dot">🌅</div>
+          <div class="tl-body">
+            <p class="tl-badge">שישי אחה"צ | ההגעה</p>
+            <h3 class="tl-title">מגיעים. מניחים. נושמים.</h3>
+            <p class="tl-goal">הקרוואן שלכם — שלכם לגמרי. אין רצפציה, אין שכנים, אין קבוצת WhatsApp של המתחם.</p>
+            <p class="tl-includes">סל קבלת פנים מחכה לכם. ואחר כך: שקיעה מהמרפסת הפרטית — בלי לזוז.</p>
+          </div>
+        </div>
+        <div class="tl-item fade-up d1">
+          <div class="tl-dot">☀️</div>
+          <div class="tl-body">
+            <p class="tl-badge">שבת | היום שלכם</p>
+            <h3 class="tl-title">אין לוח זמנים. אין מה לפספס.</h3>
+            <p class="tl-goal">בוקר בקצב שלכם. קפה בחוץ. שמש מוקדמת. אפשרויות — לא חובות.</p>
+            <p class="tl-includes">טיול קצר בסביבה / שוק מקומי / ג'קוזי פרטי / ספר שחיכה.
+ערב לשניכם — נרות, שמיכות, שמיים שלא ראיתם מאז לא יודע מתי.</p>
+          </div>
+        </div>
+        <div class="tl-item fade-up d2">
+          <div class="tl-dot">🍃</div>
+          <div class="tl-body">
+            <p class="tl-badge">ראשון בוקר | הפרידה הנעימה</p>
+            <h3 class="tl-title">לא ממהרים.</h3>
+            <p class="tl-goal">ארוחת בוקר בחוץ. חוזרים עם ריענון אמיתי — לא כזה שמתנדף תוך שעה.</p>
+            <p class="tl-includes">יוצאים עם משהו שקשה לתאר — אבל מרגישים מיד.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ YOGA IMAGE ═══ -->
+  <section class="yoga-section">
+    <img src="yoga.png" alt="יוגה ומדיטציה בטבע הצפון" class="yoga-img">
+    <div class="yoga-overlay"></div>
+    <div class="yoga-content container fade-up">
+      <p class="yoga-label">חוויה בטבע</p>
+      <h2>בוקר בקצב שלכם.</h2>
+      <p>
+        קפה בחוץ.<br>
+        שמש מוקדמת.<br>
+        רוח שלא הרגשתם מזמן.<br><br>
+        לא כל אחד מגיע לכאן לעשות יוגה —<br>
+        אבל כולם חוזרים עם גוף שנושם אחרת.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ INCLUSIONS ═══ -->
+  <section class="inclusions section-pad">
+    <div class="container">
+      <h2 class="fade-up">מה כלול בסוף השבוע שלכם:</h2>
+      <p class="incl-sub fade-up">כל מה שצריך כדי שלא תצטרכו לחשוב על כלום — רק להיות שם.</p>
+      <div class="incl-grid">
+        <div class="incl-card fade-up">
+          <span class="incl-emoji">🛖</span>
+          <div class="incl-text"><h4>יחידה פרטית מעוצבת</h4><p>שלכם לגמרי — ללא שיתוף, ללא שכנים, ללא הפרעות</p></div>
+        </div>
+        <div class="incl-card fade-up d1">
+          <span class="incl-emoji">🍷</span>
+          <div class="incl-text"><h4>סל קבלת פנים</h4><p>יין איכותי + שוקולד פרימיום + פירות עונה — מחכה עם הכניסה</p></div>
+        </div>
+        <div class="incl-card fade-up d2">
+          <span class="incl-emoji">🌄</span>
+          <div class="incl-text"><h4>מרפסת פרטית עם נוף פתוח</h4><p>כוס קפה בבוקר. כוס יין בערב. שמיים ללא בנייני עיר.</p></div>
+        </div>
+        <div class="incl-card fade-up d3">
+          <span class="incl-emoji">🛏️</span>
+          <div class="incl-text"><h4>מיטה גדולה עם שמיכות חימום</h4><p>כרים פרימיום, linen רך — לישון עמוק לראשונה מזמן</p></div>
+        </div>
+        <div class="incl-card fade-up">
+          <span class="incl-emoji">☕</span>
+          <div class="incl-text"><h4>מטבחון מאובזר לחלוטין</h4><p>להכין בוקר ביחד — בקצב שלכם, בלי שמלצר שמחכה לשולחן</p></div>
+        </div>
+        <div class="incl-card fade-up d1">
+          <span class="incl-emoji">🌿</span>
+          <div class="incl-text"><h4>גינה פרטית + מדורה / ג'קוזי</h4><p>תלוי ביחידה — שניהם אפשריים, שניהם שלכם לגמרי</p></div>
+        </div>
+        <div class="incl-card wide fade-up d2">
+          <span class="incl-emoji">🗺️</span>
+          <div class="incl-text"><h4>המלצות מקומיות מוכנות מראש</h4><p>לאוכל, לטיולים, לחוויות — הכל מסודר, לא תצטרכו לחפש</p></div>
+        </div>
+      </div>
+
+      <div class="pricing-box fade-up">
+        <p class="pricing-anchor">צימר רגיל בצפון: ₪[X]. מרחב שבאמת מנתק ומפנק? לא קיים עד עכשיו.</p>
+        <p class="pricing-main">₪[X] לסוף שבוע מלא — הכל כלול</p>
+        <p class="pricing-note">(2 לילות, שישי-ראשון. כולל סל קבלת פנים. כולל כל הפינוקים.)</p>
+        <a href="#register" class="cta-btn light" style="display:block; max-width:320px; margin:0 auto;">שריינו לי סוף שבוע 🗓️</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ═══ -->
+  <section class="testimonials section-pad">
+    <div class="container">
+      <h2 class="fade-up">מה שזוגות אמרו אחרי שחזרו:</h2>
+      <p class="testi-sub fade-up">— לפני שיצאו: "נראה שיהיה נחמד." אחרי שחזרו:</p>
+      <div class="testi-grid">
+        <div class="testi-card fade-up">
+          <p class="testi-name">נועה ועידו</p>
+          <p class="testi-city">תל אביב</p>
+          <p class="testi-hook">"הגענו עם הטלפון ביד. חזרנו ידיים קלות."</p>
+          <p class="testi-story">לא ידענו כמה צריכנו את זה. פשוט שקט — בלי שאף אחד מבקש משהו. מאז שחזרנו, קצב הדיבור שלנו ביחד השתנה.</p>
+          <p class="testi-result">✅ חזרנו עם תחושה שלא הרגשנו מאז ההתחלה</p>
+        </div>
+        <div class="testi-card fade-up d1">
+          <p class="testi-name">דנה ורון</p>
+          <p class="testi-city">ראשון לציון</p>
+          <p class="testi-hook">"אחרי חמש שנים ביחד — הרגשנו כמו בהתחלה."</p>
+          <p class="testi-story">כי היה שקט. שקט אמיתי. לא מהסוג שנמשך שעה עד שהטלפון מצלצל — שקט שנמשך כל הסוף שבוע.</p>
+          <p class="testi-result">✅ ניתוק מהשגרה תוך שעה מההגעה</p>
+        </div>
+        <div class="testi-card fade-up d2">
+          <p class="testi-name">שיר ויואב</p>
+          <p class="testi-city">חיפה</p>
+          <p class="testi-hook">"כל כך קשה לעזוב. חזרנו כבר פעמיים."</p>
+          <p class="testi-story">בפעם הראשונה אמרנו "נראה". בפעם השנייה ידענו — זה המקום שחוזרים אליו כשצריך לאפס.</p>
+          <p class="testi-result">✅ לקוחות חוזרים — פי 2</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ URGENCY ═══ -->
+  <section class="urgency">
+    <p class="urgency-main fade-up">
+      לא הפינוק בחדר עושה את ההבדל.<br>
+      השקט שמקיף אתכם — הוא. 👀
+    </p>
+    <p class="urgency-second fade-up d1">כל שבוע שעובר בלי לומר "כן" — זה עוד שבוע של "נצא בקרוב".</p>
+  </section>
+
+  <!-- ═══ WHY STORY ═══ -->
+  <section class="why section-pad">
+    <div class="container-narrow">
+      <h2 class="fade-up">למה יצרנו את נקודת האיפוס?</h2>
+      <p class="why-text fade-up">כי ראינו יותר מדי זוגות שתכננו לצאת "שבת הבאה" — מאז לפני שנתיים.
+כי מגיע לכם יותר מארוחת ערב מהירה בין פגישה לפגישה.
+כי 48 שעות נכונות, במקום הנכון, עושות יותר מחופשה שלמה שחוזרים ממנה עייפים.</p>
+      <p class="why-industry-h fade-up">הזמן לא ממתין.</p>
+      <ul class="why-list">
+        <li class="fade-up">✦ הילדים לא ממתינים — ותמיד יהיה "עוד פרויקט"</li>
+        <li class="fade-up d1">✦ הזוגיות שלכם זקוקה לתחזוקה כמו כל דבר שחשוב לכם</li>
+        <li class="fade-up d2">✦ חלון ההזדמנויות לסוף שבוע פנוי — צר יותר מכפי שאתם חושבים</li>
+      </ul>
+      <p class="why-oppty fade-up">נקודת האיפוס נבנתה בשבילכם — לרגע שאתם סוף סוף אומרים "כן".</p>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FORM ═══ -->
+  <section class="form-section" id="register">
+    <div class="container-narrow">
+      <h2 class="fade-up">רוצים לשריין את סוף השבוע שלכם?</h2>
+      <p class="form-intro fade-up">השאירו פרטים ונחזור אליכם תוך שעות ספורות:</p>
+      <div class="form-card fade-up">
+        <form id="retreat-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="שם מלא" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" name="phone" placeholder="טלפון" required>
+          </div>
+          <div class="form-group">
+            <input type="text" name="date" placeholder="תאריך מועדף לסוף השבוע">
+          </div>
+          <button type="submit" class="form-submit">שריינו לי סוף שבוע 🗓️</button>
+        </form>
+        <p class="form-scarcity">*יש לנו מספר מוגבל של יחידות. תאריכים נלקחים מהר — במיוחד סביב החגים, יוני-ספטמבר וסופי שבוע ארוכים.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <p><strong>נקודת האיפוס</strong> — ריטריט זוגות פרטי בצפון ישראל</p>
+    <p style="margin-top:7px;">לפרטים: <a href="tel:+972500000000" style="color:rgba(247,243,236,0.55);">050-XXXXXXX</a></p>
+  </footer>
+
+  <!-- ═══ STICKY MOBILE CTA ═══ -->
+  <div class="sticky-mob">
+    <a href="#register" class="cta-btn">שריינו לי סוף שבוע 🗓️</a>
+  </div>
+
+  <!-- ═══ JS ═══ -->
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Nav shadow on scroll
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✅ קיבלנו! נחזור אליכם בקרוב';
+      btn.style.background = '#7D9B75';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+      // TODO: replace with real webhook/API call
+      // const data = Object.fromEntries(new FormData(e.target));
+      // fetch('YOUR_WEBHOOK', { method:'POST', body:JSON.stringify(data), headers:{'Content-Type':'application/json'} });
+    }
+  </script>
+
+</body>
+</html>
